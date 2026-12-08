@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>إشارتي</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <main class="app">
+    <header class="hero">
+      <div class="logo">إشارتي</div>
+      <p>اختار حرف أو يوم من الأسبوع وشوف صورته.</p>
+    </header>
+
+    <nav class="tabs" aria-label="نوع الإشارات">
+      <button class="tab active" data-section="letters">الحروف العربية</button>
+      <button class="tab" data-section="days">أيام الأسبوع</button>
+    </nav>
+
+    <section class="workspace">
+      <div class="picker">
+        <div class="section-heading">
+          <h2 id="list-title">اختار حرف</h2>
+          <input id="search" type="search" placeholder="ابحث..." aria-label="ابحث">
+        </div>
+        <div id="choices" class="choices" aria-live="polite"></div>
+      </div>
+
+      <section class="viewer" aria-live="polite">
+        <div class="viewer-top">
+          <span class="eyebrow">الإشارة المختارة</span>
+          <span id="item-kind" class="kind">حرف</span>
+        </div>
+        <h2 id="selected-title">اختار حرف من القائمة</h2>
+        <div class="view-switch" role="group" aria-label="طريقة العرض">
+          <button type="button" class="view-btn" data-mode="image">الصورة</button>
+          <button type="button" class="view-btn" data-mode="3d">يد 3D</button>
+          <button type="button" class="view-btn active" data-mode="both">الاثنين</button>
+        </div>
+        <div id="stage" class="stage" data-mode="both">
+          <div class="picture-frame">
+            <img id="sign-image" alt="صورة الإشارة المختارة" hidden>
+            <div id="empty-state" class="empty-state">
+              <span class="empty-icon">✋</span>
+              <p>الصورة هتظهر هنا</p>
+            </div>
+          </div>
+          <div class="hand-frame">
+            <div id="hand-canvas" class="hand-canvas"></div>
+            <p id="hand-note" class="hand-note" hidden></p>
+            <span class="hand-hint">اسحب لتدوير اليد</span>
+          </div>
+        </div>
+
+        <div id="editor" class="editor" hidden>
+          <h3 class="ed-title">اختار إشارة للتعديل</h3>
+          <div class="ed-presets"></div>
+          <div class="ed-sliders"></div>
+          <div class="ed-actions">
+            <button type="button" id="ed-save" class="ed-btn primary">حفظ</button>
+            <button type="button" id="ed-clear" class="ed-btn">مسح</button>
+            <button type="button" id="ed-copy" class="ed-btn">نسخ كل الإشارات</button>
+            <span class="ed-status"></span>
+          </div>
+        </div>
+
+      </section>
+    </section>
+
+    <footer>إشارتي |Ziad Mahmoud "ZM" | Team 2</footer>
+  </main>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="hand3d.js"></script>
+  <script src="poses.js"></script>
+  <script src="hand-ui.js"></script>
+  <script src="script.js"></script>
+</body>
+
+</html>
